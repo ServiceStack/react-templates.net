@@ -9,6 +9,19 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
+import type { TOCItemType } from 'fumadocs-core/toc';
+import { Children, cloneElement, isValidElement, type ReactNode } from 'react';
+
+// TOC items are rendered as links, so unwrap any links in heading titles to avoid nested <a>
+function stripLinks(node: ReactNode): ReactNode {
+  return Children.map(node, (child) => {
+    if (!isValidElement<{ href?: string; children?: ReactNode }>(child)) return child;
+    const children = stripLinks(child.props.children);
+    return child.props.href != null ? children : cloneElement(child, undefined, children);
+  });
+}
+
+const tocWithoutLinks = (toc: TOCItemType[]) => toc.map((item) => ({ ...item, title: stripLinks(item.title) }));
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -18,7 +31,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const MDX = page.data.body;
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={tocWithoutLinks(page.data.toc)} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>

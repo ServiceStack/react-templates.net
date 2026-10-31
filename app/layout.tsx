@@ -34,7 +34,15 @@ export default function Layout({ children }: LayoutProps<'/'>) {
             gtag('config', 'G-JV0T1EB3R7');
           `}
         </Script>
-        <RootProvider>{children}</RootProvider>
+        <RootProvider
+          theme={{
+            // next-themes' inline script only needs to run from SSR; mark it as a data block on the client
+            // to avoid React 19's "Encountered a script tag while rendering React component" dev warning
+            scriptProps: { type: typeof window === 'undefined' ? 'text/javascript' : 'text/plain' },
+          }}
+        >
+          {children}
+        </RootProvider>
       </body>
     </html>
   );

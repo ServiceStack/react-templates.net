@@ -1,5 +1,5 @@
 'use client';
-import { cn } from 'fumadocs-ui/utils/cn';
+import { cn } from '@/app/lib/utils';
 import React, { useState, useMemo } from 'react';
 
 export interface Template {
