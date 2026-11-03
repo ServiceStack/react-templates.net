@@ -244,6 +244,41 @@ export default function HomePage() {
               diagramMode={diagramMode}
               setDiagramMode={setDiagramMode}
             />
+
+            <TemplateSection
+              title="TanStack Start"
+              description="A modern alternative to Next.js built on Vite. Every page is prerendered to static HTML with TanStack Start, with 100% type-safe file-based routing from TanStack Router and dynamic routes that fall back to a SPA shell, all served by ASP.NET Core."
+              href="/docs/templates/tanstack-static"
+              screenshot="https://github.com/ServiceStack/docs.servicestack.net/blob/main/MyApp/wwwroot/img/pages/react/tanstack-static.webp?raw=true"
+              diagram="https://github.com/ServiceStack/docs.servicestack.net/blob/main/MyApp/wwwroot/img/pages/react/info/react-static-prod.svg?raw=true"
+              features={[
+                "Type-safe Routes & Links",
+                "Static Prerendering + SPA Fallback",
+                "Zero Node.js in Production"
+              ]}
+              command="npx create-net tanstack-static ProjectName"
+              githubTemplate="https://github.com/new?template_name=tanstack-static&template_owner=NetCoreTemplates"
+              reversed
+              diagramMode={diagramMode}
+              setDiagramMode={setDiagramMode}
+            />
+
+            <TemplateSection
+              title="Astro"
+              description="The content-first alternative to Next.js. Write pages in Astro, Markdown or MDX that are prerendered to HTML shipping no JavaScript by default, then add interactive React islands powered by .NET APIs and Identity Auth, all served by ASP.NET Core."
+              href="/docs/templates/astro-static"
+              screenshot="https://github.com/ServiceStack/docs.servicestack.net/blob/main/MyApp/wwwroot/img/pages/react/astro-static.webp?raw=true"
+              diagram="https://github.com/ServiceStack/docs.servicestack.net/blob/main/MyApp/wwwroot/img/pages/react/info/react-static-prod.svg?raw=true"
+              features={[
+                "Zero JS by Default + React Islands",
+                "Markdown/MDX Blog, RSS & Sitemap",
+                "Zero Node.js in Production"
+              ]}
+              command="npx create-net astro-static ProjectName"
+              githubTemplate="https://github.com/new?template_name=astro-static&template_owner=NetCoreTemplates"
+              diagramMode={diagramMode}
+              setDiagramMode={setDiagramMode}
+            />
           </div>
 
         </div>

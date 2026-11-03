@@ -4,6 +4,8 @@
         "react-static",
         "next-static",
         "next-rsc",
+        "tanstack-static",
+        "astro-static",
         "---Full Featured Templates---",
         "react-spa",
         "nextjs"
