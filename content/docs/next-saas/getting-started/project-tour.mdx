@@ -29,12 +29,7 @@ description: "The repository is organized so a feature has a predictable path fr
 4. A React page imports that class and calls it through `MyApp.Client/lib/gateway.ts`.
 5. Tests exercise quota, idempotency, and isolation behavior.
 
-After changing a C# request or response contract, regenerate the browser client while the backend is running:
-
-```bash
-cd MyApp.Client
-npm run dtos
-```
+After changing a C# request or response contract, restart the backend: it regenerates the browser client on startup in Development. See [Generate typed DTOs](/docs/next-saas/development/generate-typed-dtos).
 
 Never make durable changes directly in `MyApp.Client/lib/dtos.ts`; regeneration replaces them.
 

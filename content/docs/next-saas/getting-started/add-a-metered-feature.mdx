@@ -121,14 +121,7 @@ If the product write and usage event must be atomic, keep them in the same datab
 
 ## 5. Regenerate the TypeScript client
 
-Start the backend, then run:
-
-```bash
-cd MyApp.Client
-npm run dtos
-```
-
-Import `GenerateReport` from `@/lib/dtos` and call it through the shared client:
+Restart the backend, which regenerates `MyApp.Client/lib/dtos.ts` on startup in Development. Import `GenerateReport` from `@/lib/dtos` and call it through the shared client:
 
 ```tsx
 const api = await client.api(new GenerateReport({

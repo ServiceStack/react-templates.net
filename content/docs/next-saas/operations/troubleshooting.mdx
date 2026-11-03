@@ -11,7 +11,7 @@ description: "Start with the customer-visible error, X-Request-Id, active organi
 ./scripts/doctor.sh
 dotnet build MyApp.slnx
 dotnet test MyApp.slnx
-cd MyApp.Client && npm run typecheck && npm run test:run && npm run build
+cd MyApp.Client && npm run check && npm run test:run && npm run build
 ```
 
 If disposable SQLite state is inconsistent:

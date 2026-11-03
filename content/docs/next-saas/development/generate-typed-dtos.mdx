@@ -7,27 +7,23 @@ description: "MyApp.ServiceModel is the contract source of truth. MyApp.Client/l
 
 ## Generate
 
-Start the ASP.NET application so its ServiceStack metadata is available, then run:
+`MyApp.Client/lib/dtos.ts` is regenerated every time the application starts in Development, by the `dtos` startup task in `MyApp/Configure.StartupTasks.GenerateDtos.cs`. After changing a contract, restarting the application (or letting `dotnet watch` restart it) is all that's needed. An application started on another URL, for example with `--urls`, skips the regeneration.
+
+Running the generator by hand is typically never needed. It only works against a running application:
 
 ```bash
 cd MyApp.Client
 npm run dtos
 ```
 
-The equivalent host-side script is:
-
-```bash
-cd MyApp
-npm run dtos
-```
+The equivalent host-side script is `npm run dtos` in `MyApp`.
 
 The generator updates request classes, response classes, enums, routes, HTTP marker behavior, and typed `createResponse` implementations.
 
 ## Contract workflow
 
 1. edit C# request/response types in `MyApp.ServiceModel`;
-2. build the backend and start it;
-3. regenerate `MyApp.Client/lib/dtos.ts`;
+2. restart the backend, which regenerates `MyApp.Client/lib/dtos.ts`;
 4. update frontend imports and request construction;
 5. inspect the generated diff for unexpected removals or type changes;
 6. run backend and frontend verification.
@@ -44,7 +40,7 @@ Keep persistence-only fields out of public responses. Use enums for closed stabl
 
 ## Verify
 
-Search for stale imports and old property names, run `npm run typecheck`, exercise the request through `/ui` or `/scalar/v1`, run client tests, and finish with the production build.
+Search for stale imports and old property names, run `npm run check` in `MyApp.Client`, exercise the request through `/ui` or `/scalar/v1`, run client tests, and finish with the production build.
 
 ## Related documentation
 

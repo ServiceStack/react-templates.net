@@ -65,10 +65,14 @@ The isolation, export, deletion, and job tests run on SQLite, and on PostgreSQL 
 From `MyApp.Client`:
 
 ```bash
-npm run typecheck
-npm run test:run
-npm run build
+npm run check       # format, lint, and type check
+npm run test:run    # Vitest, single run
+npm run build       # static export
 ```
+
+The frontend uses the [Vite+](https://viteplus.dev) toolchain for everything except the build, which Next.js still runs. `npm run check` runs Oxfmt, Oxlint with type-aware rules, and the TypeScript 7 type checker in one pass, configured in `MyApp.Client/vite.config.ts`; there is no ESLint, Prettier, or `tsc` step. `npm run lint`, `npm run typecheck`, and `npm run fmt` run the parts separately, and `npm run test` runs Vitest in watch mode. `vite-plus` is a local devDependency, so the scripts need no global `vp` CLI. Tests import `describe`, `it`, `expect`, and `vi` from `vite-plus/test`.
+
+Open `MyApp.code-workspace` in VS Code rather than the repository folder: it adds `MyApp.Client` as its own root, so the Oxc extension finds the local `vite-plus` for lint and format on save.
 
 Vitest and Testing Library cover hooks, feature gates, and complex admin components. Prefer observable behavior over implementation details. Mock the typed client boundary and test loading, empty, error, success, mutation refresh, and entitlement states.
 
