@@ -42,3 +42,11 @@
         50% { transform: translateX(120%); }
     }
 }
+
+/* Home page template quick nav: smooth scroll + offset for sticky header */
+html:has(#template-nav) {
+    scroll-behavior: smooth;
+}
+html:has(#template-nav) :is(section, div)[id] {
+    scroll-margin-top: 5rem;
+}
